@@ -17,6 +17,22 @@ on the fly.
 > protocol, so that older programs that do not use this library will still work
 > with the new firmware.
 
+## UCI build (work in progress)
+
+This fork's `uci` branch is adding a build of the library for the
+**Commodore 64 Ultimate**, the **Ultimate 64** and the **Ultimate-II+**, with
+**no WiC64 hardware**. It keeps the same macros and API, but talks to the
+Ultimate Command Interface (`$DF1C`-`$DF1F`) instead of the userport, and sends
+each WiC64 request to a relay that answers it as a WiC64 would. The goal is to
+run WiC64 programs and the WiC64 portal on the Ultimate without changing its
+firmware.
+
+Nothing here works yet. Plans and progress are kept in the
+[fujinet-c64u](https://github.com/sidchoudhuri/fujinet-c64u) hub, with the
+relay in [fujinet-uci-relay](https://github.com/sidchoudhuri/fujinet-uci-relay).
+The library itself is by the WiC64 team; see the rest of this README and
+[WiC64-Team/wic64-library](https://github.com/WiC64-Team/wic64-library).
+
 ## Overview
 
 This sections provides a brief overview of the main API functions and features.
