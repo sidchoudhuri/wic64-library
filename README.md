@@ -27,7 +27,13 @@ each WiC64 request to a relay that answers it as a WiC64 would. The goal is to
 run WiC64 programs and the WiC64 portal on the Ultimate without changing its
 firmware.
 
-Nothing here works yet. Plans and progress are kept in the
+The KERNAL side is in [uci/uci-wic64-kernal.asm](uci/uci-wic64-kernal.asm):
+the stock KERNAL with the tape code replaced by a jump table at `$F72C` that
+the relay patches WiC64 programs to call, and `LOAD"URL"` from device 1, as
+the WiC64 team's own KERNAL does. It works in VICE with an emulated Command
+Interface (the WiC64 test suite passes, the portal starts) and hasn't been
+tried on hardware yet. A UCI build of this library itself, for programs built
+from source, is still to come. Plans and progress are kept in the
 [fujinet-c64u](https://github.com/sidchoudhuri/fujinet-c64u) hub, with the
 relay in [fujinet-uci-relay](https://github.com/sidchoudhuri/fujinet-uci-relay).
 The library itself is by the WiC64 team; see the rest of this README and
