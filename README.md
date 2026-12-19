@@ -31,8 +31,9 @@ The KERNAL side is in [uci/uci-wic64-kernal.asm](uci/uci-wic64-kernal.asm):
 the stock KERNAL with the tape code replaced by a jump table at `$F72C` that
 the relay patches WiC64 programs to call, and `LOAD"URL"` from device 1, as
 the WiC64 team's own KERNAL does. It works in VICE with an emulated Command
-Interface (the WiC64 test suite passes, the portal starts) and hasn't been
-tried on hardware yet. A UCI build of this library itself, for programs built
+Interface (the WiC64 test suite passes) and on an Ultimate 64 Elite II, where
+the WiC64 portal runs from x.wic64.net. Programs that are crunched (packed)
+aren't patched yet. A UCI build of this library itself, for programs built
 from source, is still to come. Plans and progress are kept in the
 [fujinet-c64u](https://github.com/sidchoudhuri/fujinet-c64u) hub, with the
 relay in [fujinet-uci-relay](https://github.com/sidchoudhuri/fujinet-uci-relay).

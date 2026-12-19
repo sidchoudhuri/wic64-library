@@ -448,9 +448,11 @@ end_request
     ldy #0                  ; CR/LF in a row
 -   jsr sock_byte
     bcs .eof
-    inc proto
-    ldx proto
-    cpx #10                 ; "HTTP/1.0 200": the status's first digit
+    ldx proto               ; count up to 255 and stay there: routers add
+    inx                     ; hundreds of bytes of headers, and a count
+    beq +                   ; that wrapped would check the status again
+    stx proto
++   cpx #10                 ; "HTTP/1.0 200": the status's first digit
     bne +
     cmp #'2'
     bne .eof                ; not 2xx: no reply for the program
@@ -602,6 +604,7 @@ read_block
     sta scratch
     lda uci_data
     tax
+    bmi +                   ; $ffff (-1): no data yet
     ora scratch
     beq +
     stx rem+1
